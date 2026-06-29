@@ -23,9 +23,10 @@ const sections: SectionData[] = [
 
 interface NavbarProps {
   activeSection: string;
+  onNavigate: (id: string) => void;
 }
 
-export default function Navbar({ activeSection }: NavbarProps) {
+export default function Navbar({ activeSection, onNavigate }: NavbarProps) {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
@@ -37,12 +38,9 @@ export default function Navbar({ activeSection }: NavbarProps) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = (id: string): void => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMobileMenuOpen(false);
-    }
+  const handleNavigate = (id: string): void => {
+    onNavigate(id);
+    setIsMobileMenuOpen(false);
   };
 
   return (
@@ -68,7 +66,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
               {sections.map((section) => (
                 <button
                   key={section.id}
-                  onClick={() => scrollToSection(section.id)}
+                  onClick={() => handleNavigate(section.id)}
                   className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-medium transition-all duration-200 ${
                     activeSection === section.id
                       ? 'bg-purple-100/80 text-purple-700 shadow-sm backdrop-blur-sm'
@@ -113,7 +111,7 @@ export default function Navbar({ activeSection }: NavbarProps) {
             {sections.map((section) => (
               <button
                 key={section.id}
-                onClick={() => scrollToSection(section.id)}
+                onClick={() => handleNavigate(section.id)}
                 className={`block w-full rounded-lg px-3 py-2 text-right text-base font-medium transition-all duration-200 ${
                   activeSection === section.id
                     ? 'bg-purple-100/80 text-purple-700 backdrop-blur-sm'
